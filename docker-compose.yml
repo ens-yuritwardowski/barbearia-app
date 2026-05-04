@@ -1,0 +1,16 @@
+version: '3'
+
+services:
+  frontend:
+    build: .
+    container_name: barbearia_front
+    ports:
+      - "80:80"
+    depends_on:
+      - backend
+
+  backend:
+    build: ./backend
+    container_name: barbearia_back
+    ports:
+      - "3001:3001"
